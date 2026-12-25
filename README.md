@@ -1,6 +1,8 @@
 # Quiz: Quanto você sabe? ❓
 
-[![CI](https://github.com/Godoy94/quiz-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/quiz-app/actions/workflows/ci.yml)
+![Pergunta do quiz de JavaScript na versão Angular, com cronômetro e alternativas](docs/screenshot.png)
+
+[![CI](https://github.com/Godoy94/web-quiz-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/web-quiz-app/actions/workflows/ci.yml)
 
 Um quiz com tempo por pergunta, pontuação e ranking. Fiz o mesmo app **duas vezes**, uma em **Angular** e outra em **React**, com as mesmas funcionalidades e o mesmo visual.
 
@@ -34,7 +36,7 @@ As perguntas ficam num arquivo JSON dentro do projeto (`questions.json`), então
 
 ## Como rodar
 
-Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ ou 24 (o CI usa a versão 24).
+Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ ou 24 (o CI roda no Node 22).
 
 ### Angular
 
@@ -42,6 +44,7 @@ Pré-requisito: [Node.js](https://nodejs.org/) 22.22+ ou 24 (o CI usa a versão 
 cd angular
 npm install
 npm start          # abre em http://localhost:4200
+npm run lint       # roda o lint com oxlint
 npm test           # roda os testes uma vez
 npm run build      # gera a versão de produção em dist/angular/browser
 ```
@@ -62,7 +65,7 @@ npm run build      # gera a versão de produção em dist
 A lógica do jogo é um *reducer* em TypeScript puro (`quiz.ts`): recebe o estado atual e uma ação (`answer`, `tick` ou `next`) e devolve o próximo estado. No React ele é usado com `useState`; no Angular, com um `signal`. Assim as regras são as mesmas nas duas versões e fáceis de testar.
 
 ```
-quiz-app/
+web-quiz-app/
 ├── angular/src/app/
 │   ├── core/            # questions.json, quiz.ts (reducer), ranking.ts, models
 │   ├── components/      # home-screen, quiz-screen, result-screen, ranking-table
